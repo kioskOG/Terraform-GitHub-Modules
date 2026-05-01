@@ -1,0 +1,25 @@
+# Terragrunt
+.terragrunt-cache/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Provider Cache
+.terraform.d/plugin-cache/
+
+# Sensitive data
+*.pem
+*.key
+.env
+secret.tfvars
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+terragrunt-debug.tfvars

@@ -1,0 +1,37 @@
+name: IaC Validation
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+
+      - name: Setup Terragrunt
+        uses: autero1/action-terragrunt@v3
+        with:
+          terragrunt-version: latest
+
+      - name: Terragrunt Format Check
+        run: terragrunt hclfmt --terragrunt-check
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      # - name: Terragrunt Validate
+      #   run: terragrunt run-all validate --terragrunt-non-interactive
+      #   env:
+      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      #     # Mock variables to satisfy validation if needed
+      #     GITHUB_APP_ID: "12345"
+      #     GITHUB_INSTALLATION_ID: "12345"
+      #     GITHUB_APP_PEM_FILE: "mock.pem"
